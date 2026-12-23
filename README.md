@@ -2,9 +2,11 @@
 
 Браузерная 3D-аркада с четырьмя автомобилями и разрушением кузова. Версия рассчитана только на **Android** и **Nintendo Switch**; отдельной ПК-версии нет.
 
-**Играть:** [Geamb на GitHub Pages](https://m3ufree.github.io/Sandbox3d/)
+**Играть на Switch:** [Geamb на GitHub Pages](https://m3ufree.github.io/Sandbox3d/)
 
-Ссылка заработает после включения GitHub Pages в настройках репозитория и слияния Pull Request в `main`. Workflow `.github/workflows/pages.yml` публикует каталог `public`.
+**Android:** [Скачать Geamb APK](https://m3ufree.github.io/Sandbox3d/downloads/geamb.apk)
+
+Ссылки заработают после включения GitHub Pages в настройках репозитория и слияния Pull Request в `main`. APK находится также в `dist/geamb.apk` и подписан debug-ключом. Workflow `.github/workflows/pages.yml` публикует каталог `public`.
 
 ## Технологии
 
@@ -38,7 +40,7 @@
 
 На экране есть кнопки **ГАЗ**, **БРК**, **◀**, **▶**, выбор машины **1–4** и **R / РЕМОНТ**. Управление поддерживает несколько касаний одновременно.
 
-Для установки с Android откройте GitHub Pages в Chrome и выберите «Добавить на главный экран» / «Установить приложение». manifest позволяет запускать Geamb в standalone-режиме; той же веб-версией можно воспользоваться при упаковке в WebView для APK.
+Готовый APK находится по ссылке выше и в `dist/geamb.apk`; он подписан debug-ключом. Также можно открыть GitHub Pages в Chrome и выбрать «Добавить на главный экран» / «Установить приложение» для standalone-запуска PWA.
 
 ### Nintendo Switch: Joy-Con
 
