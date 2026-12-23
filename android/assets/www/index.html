@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>BOSS RUSH 3D</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; }
+  html, body { width:100%; height:100%; overflow:hidden; background:#000; font-family:Arial, sans-serif; touch-action:none; }
+  #game { position:fixed; inset:0; overflow:hidden; }
+  #game.flipped { transform:rotate(180deg); }
+  canvas { display:block; width:100%; height:100%; }
+  #hud { position:absolute; top:8px; left:8px; right:8px; pointer-events:none; color:#fff; text-shadow:0 2px 4px #000; }
+  #hpOuter { width:220px; max-width:50vw; height:16px; background:#300; border:2px solid #fff; border-radius:8px; overflow:hidden; }
+  #hpFill { height:100%; width:100%; background:linear-gradient(#6f6,#393); transition:width .15s; }
+  #waveInfo { margin-top:6px; font-size:14px; font-weight:bold; }
+  #bossOuter { width:320px; max-width:70vw; height:12px; background:#300; border:2px solid #fff; border-radius:6px; overflow:hidden; margin-top:4px; display:none; }
+  #bossFill { height:100%; width:100%; background:linear-gradient(#f66,#a22); }
+  #topbtns { position:absolute; top:8px; right:8px; display:flex; gap:6px; }
+  #topbtns button { pointer-events:auto; font-size:20px; width:48px; height:48px; border-radius:10px; border:2px solid #fff; background:rgba(0,0,0,.45); color:#fff; }
+  #topbtns #btnFlip { width:auto; padding:0 10px; font-size:14px; }
+  #stickBase { position:absolute; left:24px; bottom:24px; width:130px; height:130px; border-radius:50%; background:rgba(255,255,255,.12); border:2px solid rgba(255,255,255,.4); }
+  #stickKnob { position:absolute; left:35px; top:35px; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,.45); border:2px solid #fff; }
+  #btnShoot { position:absolute; right:24px; bottom:24px; width:110px; height:110px; border-radius:50%; border:3px solid #fff; background:rgba(220,40,40,.55); color:#fff; font-size:22px; font-weight:bold; }
+  #btnShoot.on { background:rgba(255,120,40,.85); }
+  #screen { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(0,0,0,.82); color:#fff; text-align:center; padding:20px; gap:14px; }
+  #screen h1 { font-size:42px; letter-spacing:4px; color:#ff5555; }
+  #screen p { font-size:16px; line-height:1.5; max-width:520px; }
+  #screen button { font-size:22px; padding:14px 34px; border-radius:12px; border:2px solid #fff; background:#283; color:#fff; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="c"></canvas>
+  <div id="hud">
+    <div id="hpOuter"><div id="hpFill"></div></div>
+    <div id="waveInfo"></div>
+    <div id="bossOuter"><div id="bossFill"></div></div>
+  </div>
+  <div id="topbtns">
+    <button id="btnFlip" title="Переворот экрана">⟳ ФЛИП</button>
+    <button id="btnFull" title="На весь экран">⛶</button>
+  </div>
+  <div id="stickBase"><div id="stickKnob"></div></div>
+  <button id="btnShoot">БАХ</button>
+  <div id="screen">
+    <h1>BOSS RUSH 3D</h1>
+    <p>10 боссов. Один выстрел — «БАХ».<br>
+    Телефон: джойстик слева — движение, кнопка «БАХ» справа — автоприцел и огонь.<br>
+    Комп: WASD / стрелки — движение, пробел или клик — огонь.<br>
+    «⛶» — весь экран, «⟳ ФЛИП» — переворот экрана на 180°.</p>
+    <button id="btnStart">ИГРАТЬ</button>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
