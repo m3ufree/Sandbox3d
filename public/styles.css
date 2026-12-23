@@ -1,0 +1,328 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #101820;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+button {
+    font: inherit;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#app,
+#game-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#game-canvas {
+    display: block;
+    background: #87ceeb;
+}
+
+#hud {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    width: min(310px, 42vw);
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    background: rgba(16, 24, 32, 0.82);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+.hud-title {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.hud-title span {
+    color: #ffc93c;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#car-info {
+    margin-top: 5px;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hud-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+#damage-track {
+    height: 8px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #3b4652;
+}
+
+#damage-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #58d68d;
+    transition: width 120ms linear, background-color 120ms linear;
+}
+
+#crash-count,
+#gamepad-status {
+    margin-top: 5px;
+    color: #d7e0e8;
+    font-size: 11px;
+}
+
+#car-selector {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    gap: 6px;
+    width: min(250px, 38vw);
+}
+
+.car-button,
+.hold-button,
+.action-button {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    background: rgba(16, 24, 32, 0.78);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.car-button {
+    min-height: 42px;
+    padding: 6px 8px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.car-button b {
+    display: inline-block;
+    width: 20px;
+    color: #ffc93c;
+}
+
+.car-button.active {
+    border-color: #ffc93c;
+    background: rgba(190, 125, 10, 0.88);
+}
+
+#help {
+    position: fixed;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 50%;
+    max-width: 42vw;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    text-align: center;
+    text-shadow: 0 1px 3px #000;
+    pointer-events: none;
+}
+
+#touch-controls {
+    position: fixed;
+    right: 0;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 0;
+    height: 150px;
+    pointer-events: none;
+}
+
+.steering-controls,
+.pedal-controls {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.steering-controls {
+    left: max(18px, env(safe-area-inset-left));
+}
+
+.pedal-controls {
+    right: max(18px, env(safe-area-inset-right));
+    align-items: flex-end;
+}
+
+.hold-button {
+    width: 74px;
+    height: 74px;
+    font-size: 25px;
+}
+
+.hold-button.gas {
+    width: 88px;
+    height: 88px;
+    border-color: #58d68d;
+    background: rgba(25, 120, 65, 0.82);
+    font-size: 20px;
+}
+
+.hold-button.brake {
+    width: 74px;
+    height: 64px;
+    border-color: #ff7b72;
+    background: rgba(140, 45, 45, 0.82);
+    font-size: 17px;
+}
+
+.action-button {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 82px;
+    height: 58px;
+    transform: translateX(-50%);
+    border-color: #ffc93c;
+    background: rgba(130, 90, 15, 0.82);
+    font-size: 18px;
+    line-height: 1;
+    pointer-events: auto;
+}
+
+.action-button span {
+    font-size: 10px;
+}
+
+.hold-button.pressed,
+.action-button.pressed,
+.car-button:active {
+    filter: brightness(1.45);
+    transform: scale(0.96);
+}
+
+#error {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(420px, 86vw);
+    padding: 20px;
+    transform: translate(-50%, -50%);
+    border: 1px solid #ff7b72;
+    border-radius: 12px;
+    background: #301417;
+    text-align: center;
+}
+
+#error strong,
+#error span {
+    display: block;
+    margin: 6px;
+}
+
+@media (max-width: 700px), (max-height: 500px) {
+    #hud {
+        width: 230px;
+        padding: 7px 9px;
+    }
+
+    .hud-title {
+        font-size: 17px;
+    }
+
+    #car-info {
+        font-size: 12px;
+    }
+
+    #gamepad-status,
+    #help {
+        display: none;
+    }
+
+    #car-selector {
+        grid-template-columns: repeat(2, minmax(82px, 1fr));
+        width: 190px;
+        gap: 4px;
+    }
+
+    .car-button {
+        min-height: 34px;
+        padding: 4px 5px;
+        font-size: 10px;
+    }
+
+    .car-button b {
+        width: 15px;
+    }
+
+    #touch-controls {
+        height: 112px;
+    }
+
+    .hold-button {
+        width: 58px;
+        height: 58px;
+        font-size: 21px;
+    }
+
+    .hold-button.gas {
+        width: 70px;
+        height: 70px;
+        font-size: 17px;
+    }
+
+    .hold-button.brake {
+        width: 60px;
+        height: 52px;
+        font-size: 14px;
+    }
+
+    .steering-controls,
+    .pedal-controls {
+        gap: 8px;
+    }
+
+    .action-button {
+        width: 68px;
+        height: 48px;
+        font-size: 15px;
+    }
+}
+
+@media (orientation: portrait) {
+    #help {
+        display: none;
+    }
+
+    #car-selector {
+        top: auto;
+        right: 8px;
+        bottom: 132px;
+        width: 170px;
+    }
+}

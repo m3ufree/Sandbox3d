@@ -1,0 +1,10 @@
+{
+  "name": "geamb-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Geamb — 3D browser crash cars for Android and Nintendo Switch",
+  "scripts": {
+    "check": "node --check public/physics.js && node --check public/game.js && node --check public/sw.js",
+    "test": "node --test tests/*.test.js"
+  }
+}
