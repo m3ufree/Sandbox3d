@@ -6,7 +6,7 @@
 
 **Android:** [Скачать Geamb APK](https://m3ufree.github.io/Sandbox3d/downloads/geamb.apk)
 
-Ссылки заработают после включения GitHub Pages в настройках репозитория и слияния Pull Request в `main`. APK находится также в `dist/geamb.apk` и подписан debug-ключом. Workflow `.github/workflows/pages.yml` публикует каталог `public`.
+Ссылки заработают после включения GitHub Pages в настройках репозитория и слияния Pull Request в `main`. APK находится также в `dist/geamb.apk` и подписан debug-ключом. Workflow `.github/workflows/pages.yml` публикует игру из `public` и APK из `dist/geamb.apk`.
 
 ## Технологии
 
